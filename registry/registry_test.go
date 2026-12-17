@@ -445,7 +445,7 @@ func TestWatch(t *testing.T) {
 		}
 		for _, peer := range current {
 			if !initial[peer.Key] {
-				watchErrors <- fmt.Errorf("missing initial peer: " + peer.Key)
+				watchErrors <- fmt.Errorf("missing initial peer: %s", peer.Key)
 				return
 			}
 		}

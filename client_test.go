@@ -202,7 +202,7 @@ func TestClientBroadcast(t *testing.T) {
 
 	const echoType = "echo"
 	startEchoActor := func(name string) {
-		actor := NewActorStart(name)
+		actor := NewActorStart("%s", name)
 		actor.Type = echoType
 		ctx, cancel := context.WithTimeout(ctx, timeout)
 		defer cancel()
