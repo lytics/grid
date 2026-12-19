@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"hash/fnv"
+	"html"
 	"log"
 	"math/rand"
 	"net"
@@ -270,7 +271,7 @@ func (m *apiServer) Run() {
 		res, err := m.c.Request(ctx, worker, &Event{User: user})
 		fmt.Printf("request user: %q   response: %#v  err=%v\n", user, res, err)
 		if er, ok := res.(*EventResponse); ok {
-			fmt.Fprintf(w, "Response %s\n\n", er.Id)
+			fmt.Fprintf(w, "Response %s\n\n", html.EscapeString(er.Id))
 		} else {
 			fmt.Fprintf(w, "wrong response type")
 		}
